@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: university_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: backend_user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: university_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: decoymaster11/my-backend:latest
+    container_name: fastapi_backend
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://backend_user:password@postgres:5432/university_db
+
+volumes:
+  pgdata:
